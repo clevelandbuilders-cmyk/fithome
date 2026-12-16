@@ -1,0 +1,9 @@
+const C="skilegs-v1";
+const F=["./","index.html","manifest.json","icon-192.png","icon-512.png","img/f/bridge0.jpg","img/f/carry.jpg","img/f/clam.jpg","img/f/couch.jpg","img/f/fig4.jpg","img/f/fig8.jpg","img/f/gsqhold.jpg","img/f/halo.jpg","img/f/hfs.jpg","img/f/kbbridge.jpg","img/f/kbdeadbug.jpg","img/f/kbrow.jpg","img/f/latlunge.jpg","img/f/ninety.jpg","img/f/pullthru.jpg","img/f/s_calf.jpg","img/f/s_cat.jpg","img/f/s_child.jpg","img/f/s_ham.jpg","img/f/s_quad.jpg","img/f/slrdl.jpg","img/m/bridge0.jpg","img/m/carry.jpg","img/m/clam.jpg","img/m/couch.jpg","img/m/fig4.jpg","img/m/fig8.jpg","img/m/gsqhold.jpg","img/m/halo.jpg","img/m/hfs.jpg","img/m/kbbridge.jpg","img/m/kbdeadbug.jpg","img/m/kbrow.jpg","img/m/latlunge.jpg","img/m/ninety.jpg","img/m/pullthru.jpg","img/m/s_calf.jpg","img/m/s_cat.jpg","img/m/s_child.jpg","img/m/s_ham.jpg","img/m/s_quad.jpg","img/m/slrdl.jpg","img/x/gsq.jpg","img/x/rdl.jpg","img/x/rlunge.jpg","img/x/stepup.jpg","img/x/swing.jpg"];
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x))))));
+self.addEventListener("fetch",e=>{if(e.request.method!="GET")return;
+ const u=new URL(e.request.url);
+ if(u.origin==location.origin&&(e.request.mode=="navigate"||u.pathname.endsWith(".html"))){
+  e.respondWith(fetch(e.request).then(r=>{const k=r.clone();caches.open(C).then(c=>c.put(e.request,k));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match("index.html"))));return}
+ e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(n.ok&&(u.origin==location.origin||/fonts\.(googleapis|gstatic)/.test(u.host))){const k=n.clone();caches.open(C).then(c=>c.put(e.request,k))}return n})))});

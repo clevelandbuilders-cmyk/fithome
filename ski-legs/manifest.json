@@ -1,0 +1,2 @@
+{"name":"Ski Legs in 15 Days","short_name":"Ski Legs","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#ece3cf","theme_color":"#ece3cf",
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-512-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

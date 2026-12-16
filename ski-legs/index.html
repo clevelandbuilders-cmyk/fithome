@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ski legs in 15 days</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#ece3cf"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ski Legs">
 <meta name="claude:search" content="A guided home workout app for getting ready for a ski trip. Pick who is training, open today's session, and follow each exercise with a countdown timer, rest timer, beeps and a link to a demo video. Includes leg strength, kettlebell work, cardio intervals, core, stretching and a hip flexor routine, with a 15-day checklist.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Mrs+Saint+Delafield&family=Josefin+Sans:wght@200;300;400;600&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
@@ -207,4 +208,5 @@ $('psnd').onclick=e=>{snd=!snd;e.target.textContent=snd?'Sound on':'Sound off';e
 document.addEventListener('keydown',e=>{if(!P)return;if(e.key==' '){e.preventDefault();$('pgo').click()}if(e.key=='ArrowRight')$('pn2').click();if(e.key=='ArrowLeft')$('pb').click();if(e.key=='Escape')$('px').click()});
 render();
 }
-</script></body></html>
+</script><script>if("serviceWorker"in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body></html>
